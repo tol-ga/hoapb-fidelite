@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://gkyssgedccnmfvlkmsbt.supabase.co; connect-src 'self' https://gkyssgedccnmfvlkmsbt.supabase.co; base-uri 'none'; form-action 'self'">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F6F0E7">
+<meta property="og:title" content="Votre carte de fidélité House of APB">
+<title>Votre carte de fidélité · House of APB</title>
+<link rel="icon" href="../icone-180.png"><link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main class="pile">
+  <img class="logo" src="../logotype.svg" alt="House of APB">
+  <div class="rang"><h1 id="nom">Votre carte</h1><h2 id="compte"></h2></div>
+  <img id="carte" class="carte" alt="Carte de fidélité avec son QR" hidden>
+  <p id="regle" style="text-align:center" role="status">Un instant…</p>
+  <a class="bouton principal si-iphone" id="ajouter" href="#">Ajouter à mon iPhone</a>
+  <p class="doux si-iphone">Votre carte s’ajoute à l’app Cartes (Wallet) et se met à jour après chaque passage au salon.</p>
+  <p class="doux si-iphone">La carte s’affiche sans QR ? <a id="classique" href="#">Installer la version pour iPhone plus ancien</a></p>
+  <p class="doux si-autre">Gardez cette page dans vos favoris et montrez le QR au salon. Sur iPhone, ouvrez ce lien dans Safari pour l’ajouter à Wallet.</p>
+</main>
+<script src="../config.js"></script>
+<script src="cliente.js"></script>
+</body>
+</html>

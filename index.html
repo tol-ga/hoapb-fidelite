@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://gkyssgedccnmfvlkmsbt.supabase.co; connect-src 'self' https://gkyssgedccnmfvlkmsbt.supabase.co; base-uri 'none'; form-action 'self'">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F6F0E7">
+<meta name="apple-mobile-web-app-title" content="Fidélité APB">
+<title>Cartes de fidélité · House of APB</title>
+<link rel="manifest" href="app.webmanifest">
+<link rel="icon" href="icone-180.png"><link rel="apple-touch-icon" href="icone-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <img class="logo" src="logotype.svg" alt="House of APB">
+  <div id="message" class="message" role="status" hidden></div>
+
+  <section id="v-code" hidden>
+    <form id="f-code" class="pile">
+      <h1>Cartes de fidélité</h1>
+      <div><label for="code">Ton code</label><input id="code" type="password" autocomplete="current-password" required></div>
+      <button class="principal">Entrer</button>
+    </form>
+  </section>
+
+  <section id="v-accueil" class="pile" hidden>
+    <button id="scanner" class="principal">Scanner une carte</button>
+    <button id="nouvelle">Nouvelle cliente</button>
+    <div style="margin-top:14px"><label for="recherche">Chercher une cliente</label><input id="recherche" type="search" placeholder="Prénom ou numéro" autocomplete="off"></div>
+    <ul id="liste" class="liste"></ul>
+    <p id="vide" class="doux" hidden></p>
+    <button id="sortir" class="lien" style="justify-self:center">Se déconnecter</button>
+  </section>
+
+  <section id="v-scan" class="pile" hidden>
+    <h1>Scanner une carte</h1>
+    <p class="doux">Place le QR de la cliente dans le cadre.</p>
+    <div class="video"><video id="video" playsinline muted></video></div>
+    <button data-vers="accueil">Retour</button>
+  </section>
+
+  <section id="v-nouvelle" hidden>
+    <form id="f-nouvelle" class="pile">
+      <h1>Nouvelle cliente</h1>
+      <div><label for="n-nom">Prénom</label><input id="n-nom" maxlength="40" autocomplete="off" autocapitalize="words" required></div>
+      <div><label>Passages déjà faits</label><div class="pas" data-pas="n"><button type="button" aria-label="Moins">−</button><output>0</output><button type="button" aria-label="Plus">+</button></div></div>
+      <button class="principal">Créer la carte</button>
+      <button type="button" data-vers="accueil">Annuler</button>
+    </form>
+  </section>
+
+  <section id="v-carte" class="pile" hidden>
+    <div class="rang"><div><h1 id="c-nom"></h1><p id="c-numero" class="doux"></p></div><h2 id="c-compte"></h2></div>
+    <div id="c-jetons" class="jetons" aria-hidden="true"></div>
+    <p id="c-regle" class="doux"></p>
+    <button id="plus" class="principal">+1 passage</button>
+    <button id="annuler" hidden>Annuler le dernier changement</button>
+    <button id="installer">Donner la carte à la cliente</button>
+    <button id="modifier">Modifier</button>
+    <details><summary>Historique</summary><ul id="c-histo" class="histo"></ul></details>
+    <button class="lien" data-vers="accueil" style="justify-self:center">Retour aux cartes</button>
+  </section>
+
+  <section id="v-installer" class="pile" hidden>
+    <h1>Donner la carte</h1>
+    <p class="doux" id="i-texte"></p>
+    <div id="i-qr" class="qr" role="img" aria-label="QR à scanner par la cliente"></div>
+    <button id="partager" class="principal">Envoyer le lien</button>
+    <button data-vers="carte">Retour à la carte</button>
+  </section>
+
+  <section id="v-modifier" hidden>
+    <form id="f-modifier" class="pile">
+      <h1>Modifier la carte</h1>
+      <div><label for="m-nom">Prénom</label><input id="m-nom" maxlength="40" autocomplete="off" required></div>
+      <div><label>Nombre de passages</label><div class="pas" data-pas="m"><button type="button" aria-label="Moins">−</button><output>0</output><button type="button" aria-label="Plus">+</button></div></div>
+      <div><label for="m-format">iPhone de la cliente</label><select id="m-format"><option value="affiche">iOS 27 ou plus récent</option><option value="classique">Plus ancien (QR noir et blanc)</option></select></div>
+      <button class="principal">Enregistrer</button>
+      <button type="button" data-vers="carte">Annuler</button>
+      <button type="button" id="supprimer" class="lien" style="justify-self:center">Supprimer cette cliente</button>
+    </form>
+  </section>
+</main>
+<script src="zxing.js"></script>
+<script src="qrcode.js"></script>
+<script src="config.js"></script>
+<script src="dessin.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
